@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+ <head>
+  <script>
+   (function(){var o=Storage.prototype.removeItem;Storage.prototype.removeItem=function(k){if(k==='base44_access_token'){try{var t=this.getItem(k);t&&(document.cookie='base44_sign_out_token='+encodeURIComponent(t)+';path=/api/apps/auth/logout;max-age=60'+(location.protocol!=='https:'?';SameSite=Strict':window.top!==window.self?';SameSite=None;Secure;Partitioned':';SameSite=Strict;Secure'))}catch(e){}}return o.call(this,k)}})();
+  </script>
+  <meta charset="utf-8"/>
+  <link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230A0A0C'/%3E%3Cpath d='M14 19l14 13-14 13M34 45h16' fill='none' stroke='%2300FF9D' stroke-width='5'/%3E%3C/svg%3E" rel="icon" type="image/svg+xml"/>
+  <meta content="#0A0A0C" name="theme-color"/>
+  <meta content="Rafael Silva — DevOps, Cloud, Kubernetes, Linux, Infrastructure as Code, automação e infraestrutura." name="description"/>
+  <meta content="Rafael Silva | DevOps, Cloud &amp; Infrastructure" property="og:title"/>
+  <meta content="Automação, infraestrutura e engenharia de plataformas para ambientes modernos, escaláveis e confiáveis." property="og:description"/>
+  <meta content="website" property="og:type"/>
+  <meta content="pt_BR" property="og:locale"/>
+  <meta content="summary" name="twitter:card"/>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;550;600;650;700;750&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+  <script type="application/ld+json">
+   {"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"#rafael","name":"Rafael Silva","description":"Profissional de tecnologia com foco em DevOps, infraestrutura, automação e ambientes Linux.","knowsAbout":["DevOps","Cloud","Kubernetes","Linux","Terraform","Ansible","Infrastructure as Code"]},{"@type":"Service","name":"DevOps, Cloud & Infrastructure","provider":{"@id":"#rafael"},"serviceType":["DevOps e CI/CD","Cloud Infrastructure","Kubernetes","Infrastructure as Code","Linux & Servers","Observability & Reliability"]}]}
+  </script>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <link href="manifest.json" rel="manifest"/>
+  <title>
+   Rafael Silva | DevOps, Cloud &amp; Infrastructure
+  </title>
+  <script crossorigin="" src="assets/index-BbnUtwFu.js" type="module">
+  </script>
+  <link crossorigin="" href="assets/index-DGpc9UoS.css" rel="stylesheet"/>
+  <script type="module">
+   if (window.self === window.top) {
+  let lastPath = "";
+  // The visitor's analytics_storage choice from window.__b44Consent; null until one is known.
+  let consentGranted = null;
+  function getPageNameFromPath(path) {
+    const segments = path.split("/").filter(Boolean);
+    return segments[0] || null;
+  }
+  // Same rules as @base44/sdk analytics. Read on every send: the server sets the meta.
+  function analyticsMode() {
+    const meta = document.querySelector('meta[name="base44-analytics"]');
+    return meta ? meta.getAttribute("content") : null;
+  }
+  function deniedBefore() {
+    try {
+      return window.localStorage.getItem("base44_analytics_denied") === "1";
+    } catch (e) {
+      return false;
+    }
+  }
+  function mayTrack() {
+    const mode = analyticsMode();
+    if (mode === "off") return false;
+    if (mode === "consent") return consentGranted === true;
+    if (mode === "on") return consentGranted === null ? !deniedBefore() : consentGranted;
+    return true;
+  }
+  function trackPageView() {
+    if (!mayTrack()) return;
+    const path = window.location.pathname;
+    if (path === lastPath) return;
+    lastPath = path;
+    const pageName = getPageNameFromPath(path) || "home";
+    const appId = "6abea95016e6a12a4b7a0332";
+    if (!appId) return;
+    fetch(`/api/app-logs/${appId}/log-user-in-app/${pageName}`, {
+      method: "POST",
+    }).catch(() => {});
+  }
+  const originalPushState = history.pushState.bind(history);
+  history.pushState = function (...args) {
+    originalPushState(...args);
+    trackPageView();
+  };
+  const originalReplaceState = history.replaceState.bind(history);
+  history.replaceState = function (...args) {
+    originalReplaceState(...args);
+    trackPageView();
+  };
+  window.addEventListener("popstate", trackPageView);
+  // A module script runs after the head's classic scripts, so the listener exists by now.
+  // Without it, "consent" never sends and "on" relies on the saved Decline only.
+  try {
+    if (window.__b44Consent) {
+      window.__b44Consent.on(
+        "analytics_storage",
+        function () {
+          consentGranted = true;
+          trackPageView();
+        },
+        function () {
+          consentGranted = false;
+          // A later grant sends the page the visitor is on, even one they saw before.
+          lastPath = "";
+        }
+      );
+    }
+  } catch (e) {}
+  trackPageView();
+}
+  </script>
+  <script>
+   (function () {
+  var CLOSED_KEY = 'b44_demo_banner_closed';
+  var token = null;
+  try {
+    // The first load still carries the token in the URL: the SDK stores it after this runs.
+    token = new URLSearchParams(location.search).get('access_token') || localStorage.getItem('base44_access_token');
+  } catch (e) {}
+  var claims = null;
+  try {
+    var part = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+    claims = JSON.parse(atob(part + '==='.slice((part.length + 3) % 4)));
+  } catch (e) {}
+  if (!claims || claims.synthetic_origin !== 'demo' || !(claims.exp * 1000 > Date.now())) return;
+  try { if (sessionStorage.getItem(CLOSED_KEY)) return; } catch (e) {}
+
+  var show = function () {
+    var bar = document.createElement('div');
+    bar.setAttribute('role', 'status');
+    bar.setAttribute('data-testid', 'b44-demo-banner');
+    bar.style.cssText = 'position:fixed;left:16px;right:16px;bottom:16px;margin:0 auto;max-width:560px;z-index:2147483647;'
+      + 'display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:12px;background:#18181b;color:#fafafa;'
+      + 'font:14px/1.4 system-ui,-apple-system,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.25)';
+    var text = document.createElement('span');
+    text.style.flex = '1';
+    text.textContent = "This is a demo. File uploads, generating text or images, and payments work once you use the template.";
+    var cta = document.createElement('a');
+    cta.href = "https://app.base44.com/remix-app/6abea95016e6a12a4b7a0332";
+    cta.target = '_top';
+    cta.setAttribute('data-testid', 'b44-demo-banner-use-template');
+    cta.textContent = "Use template";
+    cta.style.cssText = 'flex:none;padding:6px 12px;border-radius:8px;background:#fafafa;color:#18181b;font-weight:600;text-decoration:none;white-space:nowrap';
+    var close = document.createElement('button');
+    close.type = 'button';
+    close.setAttribute('aria-label', 'Close');
+    close.textContent = '\u00d7';
+    close.style.cssText = 'background:none;border:0;color:inherit;font-size:20px;line-height:1;cursor:pointer;padding:0 4px';
+    var dismiss = function () {
+      bar.remove();
+      observer.disconnect();
+      window.removeEventListener('resize', place);
+      try { sessionStorage.setItem(CLOSED_KEY, '1'); } catch (e) {}
+    };
+    close.onclick = dismiss;
+    bar.appendChild(text);
+    bar.appendChild(cta);
+    bar.appendChild(close);
+    document.body.appendChild(bar);
+    // The "Edit with Base44" badge sits in the same corner on narrow screens: stand above it while it shows.
+    var observer = new MutationObserver(place);
+    observer.observe(document.body, { childList: true });
+    window.addEventListener('resize', place);
+    // On a phone it covers the app's own bottom controls (a nav bar, an add button): show it once, then step aside.
+    if (window.innerWidth <= 640) setTimeout(dismiss, 10000);
+  };
+  if (document.body) show(); else document.addEventListener('DOMContentLoaded', show);
+})();
+  </script>
+  <meta content="on" name="base44-analytics"/>
+  <script id="b44-consent-listener">
+   (function () {
+  if (window.__b44Consent) return;
+  var state = {};
+  var listeners = [];
+  function notify(listener) {
+    try {
+      (state[listener.category] === "granted" ? listener.grant : listener.revoke)();
+    } catch (e) {}
+  }
+  function read(entry) {
+    if (!entry || entry[0] !== "consent" || entry[1] !== "update" || !entry[2]) return;
+    for (var category in entry[2]) {
+      state[category] = entry[2][category];
+      for (var i = 0; i < listeners.length; i++) {
+        if (listeners[i].category === category) notify(listeners[i]);
+      }
+    }
+  }
+  var dataLayer = (window.dataLayer = window.dataLayer || []);
+  // The banner may have restored the visitor's saved choice before this script ran.
+  for (var i = 0; i < dataLayer.length; i++) read(dataLayer[i]);
+  var push = dataLayer.push;
+  dataLayer.push = function () {
+    var result = push.apply(dataLayer, arguments);
+    for (var j = 0; j < arguments.length; j++) read(arguments[j]);
+    return result;
+  };
+  window.__b44Consent = {
+    on: function (category, grant, revoke) {
+      var listener = { category: category, grant: grant, revoke: revoke };
+      listeners.push(listener);
+      if (category in state) notify(listener);
+    },
+  };
+})();
+  </script>
+  <meta content="on" data-source="default" name="base44-visitor-tracking"/>
+  <script id="b44-visitor-tracking">
+   (function () {
+  try {
+    if (window.top !== window) return;
+    var CONSENT_CATEGORY = "analytics_storage";
+    var attributes = "; Path=/; Secure; SameSite=Lax";
+    var keep = "; Max-Age=2592000" + attributes;
+    // Read now: the app's router may drop ?ref= before the visitor consents.
+    var referrerId = new URLSearchParams(window.location.search).get("ref");
+    var referrerOrigin = document.referrer && new URL(document.referrer).origin;
+    function write() {
+      if (referrerId && /^[0-9a-f]{24}$/i.test(referrerId)) {
+        document.cookie = "base44_referrer_id=" + referrerId + keep;
+      }
+      // First touch: a return from a sign-in or checkout page must not replace who sent the visitor.
+      var hasOrigin = /(?:^|;\s*)base44_referrer_origin=/.test(document.cookie);
+      if (!hasOrigin && /^https?:\/\//.test(referrerOrigin) && referrerOrigin !== window.location.origin) {
+        document.cookie = "base44_referrer_origin=" + referrerOrigin + keep;
+      }
+    }
+    function clear() {
+      document.cookie = "base44_referrer_id=; Max-Age=0" + attributes;
+      document.cookie = "base44_referrer_origin=; Max-Age=0" + attributes;
+    }
+    var meta = document.querySelector('meta[name="base44-visitor-tracking"]');
+    var signal = navigator.globalPrivacyControl;
+    // Global Privacy Control opts the visitor out of tracking Base44 turned on by default.
+    var optOut = meta && meta.getAttribute("data-source") === "default" && signal;
+    if (meta && meta.getAttribute("data-privacy-signals") === "honor") {
+      optOut = signal || navigator.doNotTrack === "1";
+    }
+    if (optOut) {
+      clear();
+    } else if (meta && meta.content === "consent") {
+      window.__b44Consent.on(CONSENT_CATEGORY, write, clear);
+    } else {
+      write();
+    }
+  } catch (e) {}
+})();
+  </script>
+  <meta content="yes" name="mobile-web-app-capable"/>
+  <meta content="black" name="apple-mobile-web-app-status-bar-style"/>
+  <meta content="Rafael Silva | DevOps &amp; Cloud Architect" name="apple-mobile-web-app-title"/>
+  <script async="true" data-app-id="6abea95016e6a12a4b7a0332" data-platform-url="https://app.base44.com" src="static/js/badge.js">
+  </script>
+ </head>
+ <body>
+  <div id="root">
+  </div>
+ </body>
+</html>
